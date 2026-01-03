@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yazıcı Araçları</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Yazıcı Araçları</p>
+          <h1>Basit yazıcı IP kontrolleri ve sürücü takibi</h1>
+          <p class="subhead">IP çakışmalarını azaltın, IP bloklarını doğrulayın ve yazıcı portlarını hızla güncelleyin.</p>
+        </div>
+        <div class="status-pill" id="platform-pill">Platform</div>
+      </header>
+
+      <main class="grid">
+        <section class="panel" id="printers-panel">
+          <div class="panel-header">
+            <h2>Yazıcılar</h2>
+            <p>Hızlı eylemlerle basit bir liste tutun.</p>
+          </div>
+
+          <form id="printer-form" class="form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="printer-name">Ad</label>
+                <input id="printer-name" type="text" placeholder="Ofis-Lazer" required />
+              </div>
+              <div class="field">
+                <label for="printer-ip">IP adresi</label>
+                <input id="printer-ip" type="text" placeholder="192.168.1.25" required />
+              </div>
+              <div class="field">
+                <label for="printer-model">Model</label>
+                <input id="printer-model" type="text" placeholder="Brother HL-L8360" />
+              </div>
+              <div class="field">
+                <label for="printer-driver">Sürücü</label>
+                <select id="printer-driver"></select>
+              </div>
+              <div class="field">
+                <label for="printer-location">Konum</label>
+                <input id="printer-location" type="text" placeholder="Kat 2 / Finans" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Yazıcı ekle</button>
+              <span class="hint">İşletim sistemine uygula, bir sistem yazıcısı oluşturur (lpadmin veya PowerShell).</span>
+            </div>
+          </form>
+
+          <div class="list" id="printer-list"></div>
+        </section>
+
+        <section class="panel" id="ip-panel">
+          <div class="panel-header">
+            <h2>IP Kontrolü</h2>
+            <p>Ping, çakışmalar ve engelleme kuralları tek bir yerde.</p>
+          </div>
+          <form id="ip-form" class="form">
+            <div class="field">
+              <label for="ip-input">IP adresi</label>
+              <input id="ip-input" type="text" placeholder="192.168.1.50" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">IP'yi Kontrol Et</button>
+            </div>
+          </form>
+          <div class="result" id="ip-result"></div>
+        </section>
+
+        <section class="panel" id="policy-panel">
+          <div class="panel-header">
+            <h2>IP Blokları</h2>
+            <p>İzin listeleri ve engellenen aralıklar basit kalır.</p>
+          </div>
+          <form id="policy-form" class="form">
+            <div class="field">
+              <label for="allowed-cidrs">İzin verilen CIDR aralıkları</label>
+              <textarea id="allowed-cidrs" rows="3" placeholder="192.168.1.0/24"></textarea>
+            </div>
+            <div class="field">
+              <label for="blocked-cidrs">Engellenen CIDR aralıkları</label>
+              <textarea id="blocked-cidrs" rows="3" placeholder="10.0.0.0/8, 172.16.0.0/12"></textarea>
+            </div>
+            <label class="toggle">
+              <input id="reserved-toggle" type="checkbox" checked />
+              Ayrılmış aralıkları engelle (loopback, link-local, multicast)
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn">İlkeyi kaydet</button>
+            </div>
+          </form>
+          <div class="hint" id="policy-hint"></div>
+        </section>
+
+        <section class="panel" id="drivers-panel">
+          <div class="panel-header">
+            <h2>Sürücüler</h2>
+            <p>Sürücü dosyalarını ve sistem sürücü adlarını takip edin.</p>
+          </div>
+          <form id="driver-form" class="form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="driver-name">Sürücü etiketi</label>
+                <input id="driver-name" type="text" placeholder="Brother Evrensel" required />
+              </div>
+              <div class="field">
+                <label for="driver-system-name">Sistem sürücü adı (Windows)</label>
+                <input id="driver-system-name" type="text" placeholder="Brother HL-L8360" />
+              </div>
+              <div class="field">
+                <label for="driver-path">Sürücü dosya yolu (PPD/INF)</label>
+                <div class="inline">
+                  <input id="driver-path" type="text" placeholder="/path/to/driver.ppd" />
+                  <button type="button" class="btn ghost" id="driver-browse">Gözat</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="driver-notes">Notlar</label>
+                <input id="driver-notes" type="text" placeholder="Renkli yazıcılar için kullanın" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Sürücü ekle</button>
+            </div>
+          </form>
+          <div class="list" id="driver-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
